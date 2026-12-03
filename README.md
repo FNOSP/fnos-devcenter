@@ -30,10 +30,12 @@
 ```text
 .
 ├── README.md
+├── certs/                         # 本地签名材料，禁止提交或上传
 └── docs/
     ├── fnos-devcenter/               # 端到端聚合 skill
     ├── fnos-app-development/         # 应用开发 skill
-    └── fnos-developer-center-api/    # 开发者中心 CLI skill
+    ├── fnos-developer-center-api/    # 开发者中心 CLI skill
+    └── fnos-developer-center-api.md  # 独立 CLI 使用说明
 ```
 
 `docs/fnos-devcenter/` 是自包含的合并版本，包含应用开发参考、开发者中心协议、使用动作、CLI、评估和测试，内容与两个独立 skill 中的对应文件保持同步。
@@ -156,10 +158,36 @@ python3 "$CLI" versions publish \
 
 当请求是一个完整目标，例如“登录并保存会话”“创建并发布首个 FPK”或“更新已有应用”，先按 [use-actions.md](docs/fnos-devcenter/references/use-actions.md) 选择最接近的动作。
 
-该文档提供 `UA01` 至 `UA16` 的目标工作流、前置条件、命令序列和成功条件，并覆盖当前 CLI 的 69 个逐项操作。执行时以真实 ID、服务端状态和只读复核结果为准，不要把动作参考当成固定脚本。
+`use-actions` 是目标到 CLI 动作的路由和验收参考，不是需要逐字重放的可执行脚本。它按三种模式组织操作：
+
+| 模式 | 标识 | 使用场景 | 输出 |
+| --- | --- | --- | --- |
+| 目标工作流 | `UA01` 至 `UA16` | 用户给出完整结果，例如登录、发布或更新应用 | 前置检查、命令组合、成功条件 |
+| 逐项操作 | 69 个操作 ID，例如 `APPS-04`、`UPLOAD-05` | 只需要执行或确认一个原子操作 | 单条 CLI 命令、写操作属性和完成判据 |
+| 原始接口兜底 | `API-01` | 控制台新增能力尚无专用命令 | 受限路径的原始 HTTP 请求 |
+
+一次完整目标按以下方式运作：
+
+```text
+解析目标
+  -> 匹配 UA 工作流和所需操作 ID
+  -> 用只读命令核对会话、归属、状态和阻塞项
+  -> 只执行完成目标所需的最小命令组
+  -> 写操作显式传入 --yes
+  -> 重新读取服务端状态并保存关键 ID
+  -> 报告实际完成位置、失败点和最终验收结果
+```
+
+例如，“创建并发布首个 FPK”会对齐 `UA02`，依次使用创建检查、应用创建、分片上传、版本提交、版本发布和最终状态查询，而不是只执行 `upload` 后就宣称发布完成。
+
+> [!IMPORTANT]
+> `--yes` 只解除 CLI 的写操作保护，不替代用户授权。上传、提交审核、审核决定、发布、下线和证书撤销仍须有明确的执行授权。
+
+每个动作都必须通过前置条件、正确命令组、`code === 0`、关键 ID、服务端实际状态和敏感信息检查。真实应用、上传、版本和证书 ID 始终优先；动作参考与实际响应冲突时，以只读复核结果为准。
 
 更多资料：
 
+- [独立 CLI 使用说明](docs/fnos-developer-center-api.md)
 - [聚合 skill](docs/fnos-devcenter/SKILL.md)
 - [使用动作与评估](docs/fnos-devcenter/references/use-actions.md)
 - [控制台接口参考](docs/fnos-devcenter/references/developer-center-api.md)
@@ -185,7 +213,8 @@ python3 "$CLI" versions publish \
 - 统一网关身份头只能作为已认证上下文，应用仍需执行对象级和业务级鉴权。
 - 应用存在 `submitted`、`reviewing`、`processing` 或 `approved` 版本时，上传默认停止。
 - 已发布版本不可覆盖；更新时递增版本、更新 `changelog`，并完成升级测试。
-- 私钥、Cookie、令牌、验证码和真实用户数据不得进入仓库、日志或 FPK。签名材料应保存在仓库之外。
+- `certs/` 仅用于本地签名材料，已被 `.gitignore` 和本机 `.git/info/exclude` 排除；不要使用 `git add -f`，也不要将其复制到 skill、归档、FPK 或上传任务。
+- 私钥、Cookie、令牌、验证码和真实用户数据不得进入仓库、日志或 FPK。开发者中心只接收 CSR；`certs/` 本身不得上传。
 
 ## 开发与测试
 

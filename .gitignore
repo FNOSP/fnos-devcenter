@@ -6,5 +6,16 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# Local signing material must never be committed.
+# Local signing material and secrets must never be committed or uploaded.
 /certs/
+*.key
+*.csr
+*.crt
+*.cer
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+.env
+.env.*
