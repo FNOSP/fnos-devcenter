@@ -9,6 +9,8 @@ metadata:
 
 使用 `scripts/fnos_dev_center.py` 操作开发者中心，不启动浏览器。接口来自控制台内部实现，不是官方承诺稳定的 Open API；先用只读命令核对会话和状态。
 
+本 skill 的核心流程不依赖特定 agent。相对路径均以本 skill 目录为基准；需要执行命令时使用宿主提供的终端或等效工具。`agents/openai.yaml` 仅提供可选的宿主界面元数据，不是执行前置条件。
+
 ## 前置条件
 
 - Python 3.9 或更高版本，脚本只使用标准库。
@@ -83,11 +85,13 @@ python3 scripts/fnos_dev_center.py beta add-device --help
 python3 scripts/fnos_dev_center.py auth config
 python3 scripts/fnos_dev_center.py --save-cookie-file \
   ~/.config/fnos-dev-center/cookie.txt auth login \
-  --email dev@example.com --password '...' \
+  --email dev@example.com --password "$FNOS_DEV_PASSWORD" \
   --captcha-file ./captcha.json --yes
 ```
 
 `--captcha-json` 或 `--captcha-file` 接收上游人机验证结果；具体结构见协议参考，不需要验证时传 `{}`。脚本不会求解验证码。新设备登录需要使用 `auth verify` 提交邮件验证码。
+
+密码通过受保护的环境变量或操作者的安全输入提供，不要直接写进命令历史、日志或 skill 文件。
 
 ## 原始接口兜底
 

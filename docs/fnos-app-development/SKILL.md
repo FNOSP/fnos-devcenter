@@ -7,6 +7,8 @@ description: "Build, test, sign, and publish native or Docker fnOS FPK apps. Use
 
 使用本技能完成飞牛 fnOS 应用从需求澄清、创建、开发、打包、测试、签名到上架的完整流程。始终依据实际系统版本、官方文档和测试结果作答，不假设未公开接口存在。
 
+本 skill 的核心流程不依赖特定 agent。相对路径均以本 skill 目录为基准；需要执行命令时使用宿主提供的终端或等效工具。`agents/openai.yaml` 仅提供可选的宿主界面元数据，不是执行前置条件。
+
 ## 事实来源
 
 先读取文档索引，再按任务查阅具体页面：

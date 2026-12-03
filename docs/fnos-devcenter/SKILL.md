@@ -9,6 +9,8 @@ metadata:
 
 使用本技能完成飞牛 fnOS 应用从需求澄清、创建、开发、打包、测试、签名、上传、审核到上线的完整流程，也可单独处理其中任一阶段。始终依据实际系统版本、官方文档和真实测试结果作答，不假设未公开接口存在。
 
+本 skill 的核心流程不依赖特定 agent。相对路径均以本 skill 目录为基准；需要执行命令时使用宿主提供的终端或等效工具。`agents/openai.yaml` 仅提供可选的宿主界面元数据，不是执行前置条件。
+
 ## 事实来源与边界
 
 先读取文档索引，再按任务查阅具体页面：
@@ -96,6 +98,19 @@ python3 scripts/fnos_dev_center.py versions publish \
 
 `developer activation-info` 虽使用 `POST`，但语义是读取激活令牌信息，因此专用命令不要求 `--yes`；`api` 无法推断业务语义，除 `GET` 外的原始请求一律要求 `--yes`。
 
+## 使用动作
+
+当用户给出完整目标而不是单个命令时，先读取 [use-actions.md](references/use-actions.md)。该参考列出 16 个目标工作流和 69 个逐项操作，用于选择最接近的流程、前置检查、命令序列和成功条件。
+
+重点是完成并验证完整结果，而不是只执行一个相似命令：
+
+- 创建并上传应用时保留 `application_id`、`upload_id` 和 `version_id`。
+- 更新应用前读取应用、版本和阻塞状态，不重复创建应用。
+- 发布后重新读取版本，确认最终状态和是否真正上线。
+- 证书或账号安全操作先只读核对，再执行单个高风险动作。
+
+动作参考不是固定脚本；实际 ID、服务端状态和真实响应始终优先。可用 `scripts/evaluate_use_actions.py` 校验动作覆盖和写操作保护。
+
 ## 不可省略的约束
 
 - 使用 `TRIM_APPDEST`、`TRIM_PKGETC`、`TRIM_PKGVAR`、`TRIM_PKGTMP`、`TRIM_PKGHOME` 等运行时变量，不硬编码 `/var/apps/...`。
@@ -116,6 +131,7 @@ python3 scripts/fnos_dev_center.py versions publish \
 | 创建项目、编写 manifest、生命周期、Native/Docker 差异 | [build-and-lifecycle.md](references/build-and-lifecycle.md) |
 | 设计权限、资源、入口、网关、WebSocket、文件访问或开放 API | [security-and-integration.md](references/security-and-integration.md) |
 | 选择构建方式、测试矩阵、签名、上传或发布门槛 | [test-sign-release.md](references/test-sign-release.md) |
+| 将完整用户目标映射为 CLI 动作和验收条件 | [use-actions.md](references/use-actions.md) |
 | 操作开发者中心、排查上传/版本状态或修改 CLI 命令 | [developer-center-api.md](references/developer-center-api.md) |
 | 将任务交给其他 AI 助手，或审查 AI 生成结果 | [ai-assisted-development.md](references/ai-assisted-development.md) |
 
