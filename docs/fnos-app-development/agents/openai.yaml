@@ -1,0 +1,5 @@
+interface:
+  display_name: "fnOS App Development"
+  short_description: "Build, sign, test, and publish fnOS FPK apps"
+  brand_color: "#1677FF"
+  default_prompt: "Use $fnos-app-development to build and validate a complete fnOS application."
