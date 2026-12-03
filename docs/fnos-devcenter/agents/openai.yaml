@@ -1,0 +1,5 @@
+interface:
+  display_name: "fnOS DevCenter"
+  short_description: "飞牛 fnOS 应用开发、测试、发布及开发者中心管理"
+  brand_color: "#1677FF"
+  default_prompt: "Use $fnos-devcenter to build, test, sign, publish, and manage a fnOS application."

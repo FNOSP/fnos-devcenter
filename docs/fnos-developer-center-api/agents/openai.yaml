@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞牛开发者中心自动化"
+  short_description: "无界面管理应用、FPK、版本、证书、设备、评价和账号"
+  default_prompt: "使用 $fnos-developer-center-api 通过命令行完成飞牛开发者中心的应用、FPK、版本、证书、设备、评价和账号操作。"
