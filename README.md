@@ -30,20 +30,33 @@
 
 ### 1. 安装技能
 
-复制聚合技能到 Codex 技能目录：
+在线安装聚合技能（推荐）：
 
 ```bash
-CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$CODEX_HOME/skills"
-cp -R docs/fnos-devcenter "$CODEX_HOME/skills/"
+npx skills add XiGeMaX/fnos-devcenter \
+  --skill fnos-devcenter \
+  --global --agent codex --yes
+```
+
+安装后重新打开 Codex 会话。后续更新已安装技能：
+
+```bash
+npx skills update fnos-devcenter --global
 ```
 
 只安装独立技能：
 
 ```bash
-CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$CODEX_HOME/skills"
-cp -R docs/fnos-app-development docs/fnos-developer-center-api "$CODEX_HOME/skills/"
+npx skills add XiGeMaX/fnos-devcenter \
+  --skill fnos-app-development fnos-developer-center-api \
+  --global --agent codex --yes
+```
+
+开发或调试本仓库时，也可以直接复制当前工作区中的技能：
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+cp -R docs/fnos-devcenter "$HOME/.agents/skills/"
 ```
 
 重新打开 Codex 会话后，可直接在提示词中引用技能：
@@ -59,7 +72,7 @@ cp -R docs/fnos-app-development docs/fnos-developer-center-api "$CODEX_HOME/skil
 ### 2. 验证 CLI
 
 ```bash
-CLI="$HOME/.codex/skills/fnos-devcenter/scripts/fnos_dev_center.py"
+CLI="$HOME/.agents/skills/fnos-devcenter/scripts/fnos_dev_center.py"
 python3 "$CLI" --help
 python3 "$CLI" whoami
 ```
@@ -111,6 +124,7 @@ python3 "$CLI" versions publish \
 ## 环境要求
 
 - Codex 技能支持。
+- 使用 `npx skills` 在线安装时需要 Node.js 和 npm；也可以从源码手动安装。
 - Python 3.9 或更高版本，仅用于开发者中心 CLI。
 - 可用的 fnOS 测试设备、管理员账号和存储空间。
 - 支持签名的 `fnpack`；用 `fnpack --help` 和 `fnpack cert --help` 核对本机版本。
