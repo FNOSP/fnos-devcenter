@@ -14,6 +14,7 @@
 - 按测试矩阵验证安装、启动、停止、升级、卸载、数据持久化和失败路径。
 - 使用开发者证书生成签名 FPK，并在签名后重新测试最终包。
 - 通过 CLI 管理应用、分片上传、版本、截图、审核、发布、商店评价、证书、Beta 设备和账号设置。
+- 按 16 个目标工作流和 69 个逐项操作执行任务，并校验写操作的 `--yes` 保护。
 - 在缺少专用命令时，通过受写操作保护的原始接口透传完成排查或临时扩展。
 
 ## 技能选择
@@ -118,8 +119,15 @@ python3 "$CLI" versions publish \
 查看完整命令和协议：
 
 - [CLI 使用说明](docs/fnos-developer-center-api.md)
+- [使用动作与评估](docs/fnos-developer-center-api/references/use-actions.md)
 - [控制台接口参考](docs/fnos-developer-center-api/references/api.md)
 - [聚合技能说明](docs/fnos-devcenter/SKILL.md)
+
+### 使用动作
+
+当请求是一个完整目标，例如“登录并保存会话”“创建并发布首个 FPK”或“更新已有应用”，先按 [use-actions.md](docs/fnos-developer-center-api/references/use-actions.md) 选择最接近的动作。
+
+该文档提供 `UA01` 至 `UA16` 的适用请求、前置条件、命令序列和成功条件，并覆盖当前 CLI 的 69 个操作。执行时以真实 ID、服务端状态和只读复核结果为准，不要把动作参考当成固定脚本。
 
 ## 环境要求
 
@@ -140,6 +148,8 @@ python3 "$CLI" versions publish \
 │   ├── fnos-devcenter/               # 端到端聚合技能
 │   ├── fnos-app-development/         # 应用开发技能
 │   ├── fnos-developer-center-api/    # 开发者中心 CLI 技能
+│   │   ├── references/use-actions.md
+│   │   └── scripts/evaluate_use_actions.py
 │   └── fnos-developer-center-api.md  # 独立 CLI 使用说明
 ├── LICENSE                           # GNU GPL v3.0
 └── README.md
@@ -168,6 +178,12 @@ python3 "$CLI" versions publish \
 python3 -m unittest discover \
   -s docs/fnos-developer-center-api/scripts \
   -p 'test_*.py' -v
+```
+
+运行动作覆盖和写保护评估：
+
+```bash
+python3 docs/fnos-developer-center-api/scripts/evaluate_use_actions.py
 ```
 
 测试使用本地模拟控制台接口，不会访问真实开发者中心。静态测试和模拟测试通过，不能替代真实 fnOS 设备上的安装、生命周期、权限和升级验证。

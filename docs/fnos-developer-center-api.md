@@ -22,6 +22,7 @@
 - Codex skill：`docs/fnos-developer-center-api/SKILL.md`
 - CLI：`docs/fnos-developer-center-api/scripts/fnos_dev_center.py`
 - 测试：`docs/fnos-developer-center-api/scripts/test_fnos_dev_center.py`
+- 完整使用动作与评估：`docs/fnos-developer-center-api/references/use-actions.md`
 - 协议参考：`docs/fnos-developer-center-api/references/api.md`
 - 安装后的 skill：`~/.codex/skills/fnos-developer-center-api/`
 

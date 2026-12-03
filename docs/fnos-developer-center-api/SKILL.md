@@ -62,6 +62,19 @@ python3 scripts/fnos_dev_center.py certificate issue --help
 python3 scripts/fnos_dev_center.py beta add-device --help
 ```
 
+## 使用动作
+
+当用户给出目标而不是单个命令时，先读取 [references/use-actions.md](references/use-actions.md)。该参考同时列出 16 个目标工作流和 69 个逐项操作，选择最接近的动作并按其中的前置检查、命令序列和成功条件执行。
+
+重点是完整结果，而不是只执行一个命令：
+
+- “创建并上传新应用”要保留 `application_id`、`upload_id` 和 `version_id`。
+- “更新已有应用”要先读取应用和版本状态，再上传新 FPK。
+- “发布版本”要依次确认审核状态、发布状态和最终在线状态。
+- “处理证书或账号安全”要先只读核对当前状态，再执行单个高风险动作。
+
+不要把动作参考当成固定脚本；实际 ID、状态和服务端响应始终优先。
+
 ## 登录和 Cookie 持久化
 
 登录前读取人机验证配置：
